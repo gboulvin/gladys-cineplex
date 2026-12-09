@@ -3,177 +3,292 @@
   "type": "device",
   "name": "Cineplex",
   "description": {
-    "en": "Séances Cineplex",
-    "fr": "Intégration Cineplex pour Gladys Assistant.",
-    "de": "Cineplex-Integration für Gladys Assistant.",
-    "es": "Integración de Cineplex para Gladys Assistant."
+    "en": "Today's Cineplex showtimes, next session and new movies",
+    "fr": "Séances Cineplex du jour, prochaine séance et nouveaux films",
+    "de": "Cineplex-Vorstellungen heute, nächste Vorstellung, neue Filme",
+    "es": "Sesiones de Cineplex de hoy, próxima sesión y nuevas películas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-cineplex:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-cineplex/main/cover.png",
   "categories": ["leisure"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
+      "description": {
+        "en": "Enter your Cineplex API subscription key and the id of your theatre to follow its showtimes.",
+        "fr": "Saisissez votre clé d'abonnement à l'API Cineplex et l'identifiant de votre cinéma pour suivre ses séances.",
+        "de": "Geben Sie Ihren Cineplex-API-Schlüssel und die ID Ihres Kinos ein, um die Vorstellungen zu verfolgen.",
+        "es": "Introduzca su clave de suscripción a la API de Cineplex y el identificador de su cine para seguir sus sesiones."
+      }
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "Cineplex API subscription key.",
+        "fr": "Clé d'abonnement à l'API Cineplex.",
+        "de": "Abonnement-Schlüssel der Cineplex-API.",
+        "es": "Clave de suscripción a la API de Cineplex."
+      },
+      "required": true
+    },
+    {
+      "key": "theatre_id",
+      "type": "string",
+      "label": {
+        "en": "Theatre id",
+        "fr": "Identifiant du cinéma",
+        "de": "Kino-ID",
+        "es": "Identificador del cine"
+      },
+      "description": {
+        "en": "Numeric Cineplex location id of the theatre.",
+        "fr": "Identifiant numérique Cineplex du cinéma.",
+        "de": "Numerische Cineplex-ID des Kinos.",
+        "es": "Identificador numérico de Cineplex del cine."
+      },
+      "placeholder": {
+        "en": "e.g. 1412",
+        "fr": "ex. 1412",
+        "de": "z. B. 1412",
+        "es": "p. ej. 1412"
+      },
+      "required": true
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "label": {
+        "en": "Titles language",
+        "fr": "Langue des titres",
+        "de": "Sprache der Titel",
+        "es": "Idioma de los títulos"
+      },
+      "required": false,
+      "default": "en",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "timezone",
+      "type": "string",
+      "label": {
+        "en": "Theatre time zone",
+        "fr": "Fuseau horaire du cinéma",
+        "de": "Zeitzone des Kinos",
+        "es": "Zona horaria del cine"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IANA time zone of the theatre; showtimes are local times.",
+        "fr": "Fuseau IANA du cinéma ; les horaires sont locaux.",
+        "de": "IANA-Zeitzone des Kinos; Zeiten sind Ortszeiten.",
+        "es": "Zona horaria IANA del cine; los horarios son locales."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "e.g. America/Toronto",
+        "fr": "ex. America/Toronto",
+        "de": "z. B. America/Toronto",
+        "es": "p. ej. America/Toronto"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "America/Toronto"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the showtimes are read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture des séances, en secondes (5 minutes minimum).",
+        "de": "Wie oft die Vorstellungen gelesen werden, in Sekunden (mind. 5 Minuten).",
+        "es": "Frecuencia de lectura de las sesiones, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 1800,
+      "min": 300,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Cineplex connection",
+        "fr": "Tester la connexion Cineplex",
+        "de": "Cineplex-Verbindung testen",
+        "es": "Probar la conexión con Cineplex"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_movie",
+      "label": {
+        "en": "New movie showing",
+        "fr": "Nouveau film à l'affiche",
+        "de": "Neuer Film im Programm",
+        "es": "Nueva película en cartelera"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A movie appears in today's programme of the theatre.",
+        "fr": "Un film apparaît au programme du jour du cinéma.",
+        "de": "Ein Film erscheint im heutigen Programm des Kinos.",
+        "es": "Una película aparece en la programación de hoy del cine."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title contains",
+            "fr": "Titre contenant",
+            "de": "Titel enthält",
+            "es": "El título contiene"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "runtime",
+          "type": "number",
+          "label": {
+            "en": "Runtime (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          }
+        },
+        {
+          "key": "first_session",
+          "type": "string",
+          "label": {
+            "en": "First session",
+            "fr": "Première séance",
+            "de": "Erste Vorstellung",
+            "es": "Primera sesión"
+          }
+        },
+        {
+          "key": "sessions",
+          "type": "number",
+          "label": {
+            "en": "Sessions today",
+            "fr": "Séances aujourd'hui",
+            "de": "Vorstellungen heute",
+            "es": "Sesiones hoy"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_showtimes",
+      "label": {
+        "en": "Refresh the showtimes",
+        "fr": "Rafraîchir les séances",
+        "de": "Vorstellungen aktualisieren",
+        "es": "Actualizar las sesiones"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read today's showtimes now and report the counts.",
+        "fr": "Lit les séances du jour maintenant et donne les totaux.",
+        "de": "Liest die heutigen Vorstellungen jetzt und liefert die Anzahl.",
+        "es": "Lee las sesiones de hoy ahora y devuelve los totales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "movies",
+          "type": "number",
+          "label": {
+            "en": "Movies today",
+            "fr": "Films aujourd'hui",
+            "de": "Filme heute",
+            "es": "Películas hoy"
+          }
+        },
+        {
+          "key": "sessions",
+          "type": "number",
+          "label": {
+            "en": "Sessions left today",
+            "fr": "Séances restantes",
+            "de": "Verbleibende Vorstellungen",
+            "es": "Sesiones restantes"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "today_showtimes",
+      "label": {
+        "en": "Today's sessions",
+        "fr": "Séances du jour",
+        "de": "Heutige Vorstellungen",
+        "es": "Sesiones de hoy"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Movies and times of the day at your Cineplex theatre.",
+        "fr": "Films et horaires du jour de votre cinéma Cineplex.",
+        "de": "Filme und Zeiten des Tages in Ihrem Cineplex-Kino.",
+        "es": "Películas y horarios del día en su cine Cineplex."
+      },
+      "icon": "film",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["CA"]
 }

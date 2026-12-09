@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b2f"/>
+      <stop offset="1" stop-color="#0b0b14"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <rect x="0" y="0" width="800" height="14" fill="#f2a900"/>
+  <rect x="0" y="520" width="800" height="14" fill="#f2a900"/>
+  <!-- film strip -->
+  <g fill="#f2a900">
+    <rect x="90" y="60" width="620" height="150" rx="14"/>
+  </g>
+  <g fill="#1b1b2f">
+    <rect x="120" y="85" width="140" height="100" rx="6"/>
+    <rect x="290" y="85" width="140" height="100" rx="6"/>
+    <rect x="460" y="85" width="140" height="100" rx="6"/>
+    <rect x="630" y="85" width="50" height="100" rx="6"/>
+  </g>
+  <g fill="#1b1b2f">
+    <circle cx="105" cy="75" r="5"/><circle cx="105" cy="135" r="5"/><circle cx="105" cy="195" r="5"/>
+  </g>
+  <!-- play triangle -->
+  <polygon points="335,110 335,160 380,135" fill="#f2a900"/>
+  <!-- title -->
+  <text x="400" y="360" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="110" font-weight="700" fill="#ffffff">Cineplex</text>
+  <text x="400" y="425" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" fill="#f2a900">Showtimes for Gladys</text>
+</svg>
