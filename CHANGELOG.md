@@ -12,6 +12,11 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Cineplex integration, created from the Gladys JavaScript template.
+- First version of the Cineplex integration (cloud, Canada): a theatre device with the next session and the minutes before it, the `new_movie` scene trigger, the `refresh_showtimes` scene action, the `today_showtimes` dashboard widget and a connection test button.
+- Manifest texts and documentation in English, French, German and Spanish, and a cover image.
+
+### Removed
+
+- The template's demo devices, weather driver, identify action and demo widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-cineplex/commits/main

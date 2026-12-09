@@ -1,6 +1,6 @@
 # Cineplex
 
-Séances Cineplex
+Today's Cineplex showtimes, next session and new movies.
 
 ## Installation
 
@@ -10,11 +10,21 @@ Séances Cineplex
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Cineplex is a Canadian cinema chain, so the integration is limited to Canada and talks to the Cineplex cloud (an internet connection is required). Fill in:
 
-## Usage
+- **API key**: your Cineplex API subscription key (Cineplex does not publish its API officially: the key comes from your own subscription);
+- **Theatre id**: the numeric Cineplex location id of your theatre;
+- **Titles language**, **Theatre time zone** (default `America/Toronto`) and **Refresh interval** (5 minutes minimum).
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Use **Test the Cineplex connection** to check the key and the theatre, then add the device found in the Discovery tab.
+
+## Scenes and dashboards
+
+The theatre device has two features: the **next session** (movie and time) and the **minutes before it**. Scenes can use:
+
+- trigger **New movie showing**: a movie appears in today's programme (variables: title, runtime, first session, number of sessions). The first read after a start only learns the programme and fires nothing;
+- action **Refresh the showtimes**: reads the programme now, returns the number of movies and of sessions left today;
+- widget **Today's sessions**: the movies of the day with their times, and a refresh button.
 
 ## Help
 
