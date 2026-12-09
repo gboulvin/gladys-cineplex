@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - First version of the Cineplex integration (cloud, Canada): a theatre device with the next session and the minutes before it, the `new_movie` scene trigger, the `refresh_showtimes` scene action, the `today_showtimes` dashboard widget and a connection test button.
@@ -19,4 +21,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather driver, identify action and demo widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-cineplex/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-cineplex/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-cineplex/releases/tag/v1.1.0
