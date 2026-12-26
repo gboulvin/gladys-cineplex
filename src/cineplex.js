@@ -15,22 +15,32 @@ const logger = createLogger({ name: 'cineplex' });
 
 export const SHOWTIMES_URL = 'https://apis.cineplex.com/prod/cpx/theatrical/api/v1/showtimes';
 
+// One formatter per time zone, built once and reused: each holds native memory
+// the garbage collector does not see, so one per call grows the container's
+// memory.
+const wallClockFormatters = new Map();
+
 /**
  * Wall clock of a time zone as a naive ISO string ("2026-12-09T19:30:00").
  * @param {string} timezone IANA name
  * @param {number} [now] epoch ms
  */
 export function localNow(timezone, now = Date.now()) {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: timezone,
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  }).formatToParts(now);
+  let formatter = wallClockFormatters.get(timezone);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: timezone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    wallClockFormatters.set(timezone, formatter);
+  }
+  const parts = formatter.formatToParts(now);
   const p = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}`;
 }
